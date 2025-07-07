@@ -1,0 +1,29 @@
+
+W region derived
+
+python3 reweight_W_Run3.py -y 2022 -o ratio2022New/ 
+
+python3 add_bquark_LP_Run3.py -y 2022 -i ratio2022New/ratio.root -o ratio2022New/
+python3 combine_ratio_sys_uncs.py -y 2022 -i ratio2022New/ratio.root -o ratio2022New/
+python3 add_pt_dep.py -y 2022 -i ratio2022New/ratio.root -o test/
+it will rewrite the ratio.root in -i ratio2022New/ratio.root and only put the output of fit to test/
+
+python3 W_SF_Run3.py -y 2022  -o ratio2022NewOutput/
+f_ratio_name = "ratio2022New/ratio.root" should be switched to the W region drived LPR
+
+python3 top_SF_Run3.py -y 2022  -o ratioTop2022NewOutput/
+
+
+
+Top region derived
+
+python3 reweight_top_Run3.py -y 2022 -o Topderived_ratio2022New/
+
+python3 add_bquark_LP_Run3.py -y 2022 -i Topderived_ratio2022New/ratio.root -o Topderived_ratio2022New/
+python3 combine_ratio_sys_uncs.py -y 2022 -i Topderived_ratio2022New/ratio.root -o Topderived_ratio2022New/
+python3 add_pt_dep.py -y 2022 -i Topderived_ratio2022New/ratio.root -o Topderived_ratio2022New/
+
+only top derived applied to top region for the moment
+f_ratio_name = "Topderived_ratio2022New/ratio.root" should be switched to the top region drived LPR
+python3 top_SF_Run3.py -y 2022  -o Topderived_ratio2022NewOutput/
+
