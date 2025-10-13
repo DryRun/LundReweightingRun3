@@ -30,7 +30,8 @@ outdir = options.outdir
 if(options.herwig):
     f_ttbar = h5py.File("/uscms_data/d3/oamram/CASE_analysis/src/CASE/LundReweighting/Lund_output_files_gen/TT_pythia.h5", "r")
 else:
-    f_ttbar = h5py.File("../data/h5samples%s/output_TT.h5" % options.year,"r")
+    # f_ttbar = h5py.File("../data/h5samples%s/output_TT.h5" % options.year,"r")
+    f_ttbar = h5py.File("/eos/cms/store/group/phys_jetmet/mohsen/Lund/h5samples%s/output_TT.h5"   % options.year,"r") # new Mohsen files 2022 total
 
 if(not os.path.exists(outdir)): os.system("mkdir %s" % outdir)
 

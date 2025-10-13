@@ -29,7 +29,8 @@ elif(options.year == "2022total"):
     lumi = 1
 
     year = "2022total"
-    f_dir="../data/h5samples2022total/" 
+    # f_dir="../data/h5samples2022total/" 
+    f_dir="/eos/cms/store/group/phys_jetmet/mohsen/Lund/h5samples2022total/"  # new Mohsen files 2022 total
 else:
     exit(1)
 
