@@ -14,7 +14,8 @@ if(options.year == "2022total"):
     lumi= 1 #E
     #lumi=26.67
     year = "2022total"
-    f_dir="../data/h5samples2022total/" 
+    # f_dir="../data/h5samples2022total/" 
+    f_dir="/eos/cms/store/group/phys_jetmet/mohsen/Lund/h5samples2022total/"  # new Mohsen files 2022 total -- to be moved into the cofiguration file
     #f_ratio_name = "ratio2022total/ratio.root"
     f_ratio_name="Topderivedratio2022total/ratio.root"
 else:

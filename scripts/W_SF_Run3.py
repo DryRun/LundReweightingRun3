@@ -9,7 +9,7 @@ options = parser.parse_args()
 print(options)
 
 ROOT.TGaxis.SetMaxDigits(3);
-
+ROOT.gROOT.SetBatch(True) # added: 
 
 
 if(options.year == "2022total"): 
@@ -34,7 +34,6 @@ f_singletop = h5py.File(f_dir + "output_SingleTop_t_s_ch.h5", "r")
 
 
 
-
 if(options.fin != ""): f_ratio_name = options.fin
 f_ratio = ROOT.TFile.Open(f_ratio_name)
 outdir = options.outdir
@@ -42,6 +41,7 @@ prefix = ""
 drawSys = False
 if(not os.path.exists(outdir)): os.system("mkdir " + outdir)
 
+print(f"[INFO] All input files successfully loaded for year {year}. Starting analysis...")
 
 ratio_range = [0.2, 1.8]
 
@@ -115,8 +115,10 @@ num_excjets = -1
 jet_kinematics_data= d_data.get_masked('jet_kinematics')
 msd_cut_data = (jet_kinematics_data[:,3] > m_cut_min) & (jet_kinematics_data[:,3] < m_cut_max)
 pt_cut_data = jet_kinematics_data[:,0] > pt_cut
+print("[INFO] Computing dataset kinematics...")
 d_data.compute_kinematics()
 mu_b_dr_cut = d_data.dR_mu_bjet > dR_mu_bjet_cut
+print("[INFO] Applying cuts and computing observables...")
 d_data.apply_cut(msd_cut_data & pt_cut_data & mu_b_dr_cut)
 d_data.compute_obs()
 
@@ -238,6 +240,7 @@ print("Bad match frac %.2f" % np.mean(LP_weights['bad_match']))
 print("Reclustered bad match frac %.2f" % np.mean(LP_weights['reclust_still_bad_match']))
 
 #compute 'Scalefactor'
+print("[INFO] Computing scale factors...")
 cut_tau21 = d_ttbar_w_match.tau21 < tau21_cut_val
 cut_DeepAK8_MD = d_ttbar_w_match.DeepAK8_W_MD > DeepAK8_MD_cut_val
 cut_DeepAK8 = d_ttbar_w_match.DeepAK8_W > DeepAK8_cut_val
@@ -267,6 +270,19 @@ for idx,cut in enumerate(cuts):
 
         eff1 = np.average(cut, weights = LP_weights['pt_vars'][:,i])
         pt_eff_toys.append(eff1)
+
+    # # vectorized computation of toy efficiencies: sum(cut * w)/sum(w) per toy ## TO BE TESTED
+    # stat_vars = LP_weights['stat_vars']    # shape (nEvents, nToys)
+    # pt_vars = LP_weights['pt_vars']        # shape (nEvents, nToys)
+    # cut_f = cut.astype(float)              # shape (nEvents,)
+    # # denominators: total weight per toy
+    # den_stat = stat_vars.sum(axis=0)
+    # den_pt = pt_vars.sum(axis=0)
+    # # avoid division by zero
+    # den_stat = np.where(den_stat == 0, 1.0, den_stat)
+    # den_pt = np.where(den_pt == 0, 1.0, den_pt)
+    # eff_toys = (cut_f[:, None] * stat_vars).sum(axis=0) / den_stat
+    # pt_eff_toys = (cut_f[:, None] * pt_vars).sum(axis=0) / den_pt
 
     #Compute stat and pt uncertainty based on variation in the toys
     toys_mean = np.mean(eff_toys)
@@ -334,6 +350,7 @@ for idx,cut in enumerate(cuts):
 f_SFs.close()
 f_ratio.Close()
 
+print("[INFO] Plotting final histograms...")
 
 for l in obs:
     a = []
